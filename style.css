@@ -1,0 +1,750 @@
+:root {
+    --bg-color: #050505;
+    --card-bg: #0a0a0a;
+    --neon-main: #00ff41;
+    /* Default Green */
+    --neon-green: var(--neon-main);
+    /* Legacy support */
+    --neon-red: #ff003c;
+    --dim-text: #454545;
+    --text-color: #e0e0e0;
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-stack: 'Courier New', Courier, monospace;
+}
+
+/* Theme Variatons */
+[data-theme="blue"] {
+    --neon-main: #00e5ff;
+}
+
+[data-theme="pink"] {
+    --neon-main: #ff003c;
+}
+
+[data-theme="amber"] {
+    --neon-main: #ffb300;
+}
+
+[data-theme="green"] {
+    --neon-main: #00ff41;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-stack);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Cyberpunk Utilities --- */
+.neon-text {
+    color: var(--neon-main);
+    text-shadow: 0 0 5px var(--neon-main);
+}
+
+.neon-border {
+    border: 1px solid var(--neon-main);
+    box-shadow: 0 0 5px var(--neon-main);
+}
+
+.glitch-effect {
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- CRT Scanline Effect Overlay --- */
+.crt-overlay {
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 2px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 900;
+    pointer-events: none;
+}
+
+/* --- Navigation Tabs --- */
+.nav-bar {
+    display: flex;
+    border-bottom: 1px solid var(--glass-border);
+    background: #000;
+    padding: 0 20px;
+}
+
+.nav-tab {
+    padding: 15px 30px;
+    cursor: pointer;
+    color: var(--dim-text);
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.nav-tab:hover {
+    color: #fff;
+}
+
+.nav-tab.active {
+    color: var(--neon-main);
+    border-bottom: 2px solid var(--neon-main);
+    text-shadow: 0 0 10px var(--neon-main);
+}
+
+/* --- Tactical Schedule Styles --- */
+.routine-item {
+    cursor: grab;
+    transition: transform 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.routine-item.dragging {
+    opacity: 0.5;
+    background: var(--glass-bg);
+    border: 1px dashed var(--neon-main);
+    cursor: grabbing;
+}
+
+.routine-item.drag-over {
+    border-bottom: 2px solid var(--neon-blue);
+    transform: translateY(2px);
+}
+
+.routine-item.done {
+    opacity: 0.4;
+    text-decoration: line-through;
+    border-color: #333;
+}
+
+.routine-item .actions button {
+    margin-left: 5px;
+    font-size: 0.7rem;
+    padding: 2px 5px;
+}
+
+/* --- Layout --- */
+.app-container {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    padding: 20px;
+    gap: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Left Panel: Controls & Active Task */
+.main-panel {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+    /* Ensure efficient scrolling if needed */
+}
+
+/* Right Panel: History & Stats */
+.side-panel {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* --- Tab Content Areas --- */
+.tab-content {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    gap: 20px;
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+/* --- Input Section --- */
+.input-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border: 1px solid var(--neon-main);
+    box-shadow: 0 0 10px var(--neon-main);
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+input,
+select {
+    background: #000;
+    border: 1px solid var(--dim-text);
+    color: var(--neon-main);
+    padding: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--neon-main);
+    box-shadow: 0 0 8px var(--neon-main);
+}
+
+input[type="text"] {
+    flex: 2;
+}
+
+input[type="number"] {
+    flex: 0.5;
+}
+
+input[type="time"] {
+    color: var(--neon-main);
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--neon-main);
+    color: var(--neon-main);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background: var(--neon-main);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-main);
+}
+
+button:disabled {
+    border-color: var(--dim-text);
+    color: var(--dim-text);
+    cursor: not-allowed;
+    background: transparent;
+    box-shadow: none;
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+.btn-danger {
+    border-color: var(--neon-red);
+    color: var(--neon-red);
+}
+
+.btn-danger:hover {
+    background: var(--neon-red);
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.5);
+}
+
+/* --- Active Task Display --- */
+.active-task-display {
+    flex: 1;
+    background: #000;
+    border: 2px solid var(--neon-main);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: border-color 1s ease;
+    min-height: 300px;
+}
+
+.active-task-display.warning {
+    border-color: var(--neon-red);
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.3);
+}
+
+.timer-huge {
+    font-size: 6rem;
+    font-weight: bold;
+    color: var(--neon-main);
+    text-shadow: 0 0 20px var(--neon-main);
+    z-index: 10;
+}
+
+.task-title-large {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 5px 15px;
+    transition: opacity 0.5s ease;
+}
+
+.active-task-display.playing .task-title-large,
+.active-task-display.playing .timer-huge {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.active-task-display.playing:hover .task-title-large,
+.active-task-display.playing:hover .timer-huge {
+    opacity: 1;
+}
+
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    background: transparent;
+}
+
+.controls-overlay {
+    position: absolute;
+    bottom: 20px;
+    z-index: 20;
+    display: flex;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 20px;
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+}
+
+/* --- Task List & Routine Table --- */
+.task-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid var(--glass-border);
+    color: var(--dim-text);
+}
+
+.task-item.completed {
+    color: var(--neon-green);
+}
+
+.section-header {
+    border-bottom: 1px solid var(--neon-main);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- Routine Table --- */
+.routine-table-container {
+    overflow-y: auto;
+    flex: 1;
+    border: 1px solid var(--glass-border);
+}
+
+.routine-row {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.02);
+    transition: background 0.2s;
+}
+
+.routine-row:hover {
+    background: var(--neon-main);
+}
+
+.routine-time {
+    font-weight: bold;
+    color: var(--neon-main);
+    width: 80px;
+}
+
+.routine-desc {
+    flex: 1;
+    color: var(--text-color);
+}
+
+.routine-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.checkbox-cyber {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--neon-main);
+    margin-right: 15px;
+    cursor: pointer;
+    background: transparent;
+    display: grid;
+    place-content: center;
+}
+
+.checkbox-cyber::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    box-shadow: inset 1em 1em var(--neon-main);
+    background-color: var(--neon-main);
+}
+
+.checkbox-cyber:checked::before {
+    transform: scale(1);
+}
+
+.routine-row.checked .routine-desc {
+    text-decoration: line-through;
+    color: var(--dim-text);
+}
+
+/* --- GAMIFICATION --- */
+.level-container {
+    /* Position relative to Flex parent or handled in HTML inline styles for specific layout */
+    /* But providing defaults just in case */
+    text-align: right;
+}
+
+.rank-badge {
+    color: var(--neon-main);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px var(--neon-main);
+}
+
+.xp-bar-container {
+    width: 200px;
+    height: 8px;
+    background: #111;
+    border: 1px solid var(--dim-text);
+    position: relative;
+    margin-left: auto;
+}
+
+.xp-fill {
+    height: 100%;
+    background: var(--neon-main);
+    width: 0%;
+    box-shadow: 0 0 10px var(--neon-main);
+    transition: width 0.5s ease;
+}
+
+.xp-text {
+    font-size: 0.7rem;
+    color: var(--dim-text);
+    margin-top: 3px;
+}
+
+/* --- AUDIO DECK & SETTINGS --- */
+.btn-icon {
+    background: transparent;
+    border: 1px solid var(--neon-main);
+    color: var(--neon-main);
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.btn-icon:hover {
+    background: var(--neon-main);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-main);
+}
+
+.btn-icon svg line,
+.btn-icon svg rect,
+.btn-icon svg circle {
+    stroke: currentColor;
+    fill: none;
+}
+
+.btn-icon svg circle {
+    fill: currentColor;
+}
+
+/* --- ZEN MODE --- */
+body.zen-mode .nav-bar,
+body.zen-mode .side-panel,
+body.zen-mode .input-card,
+body.zen-mode header {
+    display: none !important;
+}
+
+body.zen-mode .app-container {
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+}
+
+body.zen-mode .main-panel {
+    width: 100vw;
+    height: 100vh;
+}
+
+body.zen-mode .active-task-display {
+    border: none;
+    height: 100vh;
+}
+
+body.zen-mode #zenExitHint {
+    display: block !important;
+}
+
+/* --- TAGS & BADGES --- */
+.tag-badge {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border: 1px solid var(--dim-text);
+    margin-left: 10px;
+    text-transform: uppercase;
+}
+
+.tag-CODING {
+    color: #00e5ff;
+    border-color: #00e5ff;
+}
+
+/* Blue */
+.tag-STUDY {
+    color: #ff003c;
+    border-color: #ff003c;
+}
+
+/* Red */
+.tag-DESIGN {
+    color: #d600ff;
+    border-color: #d600ff;
+}
+
+/* Purple */
+.tag-OTHER {
+    color: #fff;
+    border-color: #fff;
+}
+
+/* Custom Range Slider */
+input[type=range] {
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 20px;
+    width: 20px;
+    background: var(--neon-main);
+    cursor: pointer;
+    margin-top: -8px;
+    box-shadow: 0 0 10px var(--neon-main);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: var(--dim-text);
+}
+
+.deck-title {
+    font-size: 0.8rem;
+    color: var(--dim-text);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.btn-audio {
+    padding: 15px;
+    font-size: 0.8rem;
+    border: 1px solid var(--dim-text);
+    color: var(--dim-text);
+    transition: all 0.3s;
+    background: #000;
+}
+
+.btn-audio:hover {
+    border-color: var(--neon-main);
+    color: var(--neon-main);
+}
+
+.btn-audio.active {
+    background: rgba(0, 255, 65, 0.1);
+    border-color: var(--neon-main);
+    color: var(--neon-main);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+}
+
+/* --- ANALYTICS (NEURAL LINK) --- */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: 100%;
+    /* Adjust if needed, but flex in tab-content handles main layout */
+}
+
+/* ... existing stat card styles ... */
+.stat-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-value {
+    font-size: 3rem;
+    color: var(--neon-main);
+    text-shadow: 0 0 10px var(--neon-main);
+    margin: 10px 0;
+}
+
+.stat-label {
+    color: var(--dim-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+/* Simple CSS Bar Chart */
+.chart-container {
+    grid-column: span 2;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+    /* Ensure height */
+}
+
+.chart-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    flex: 1;
+    padding-top: 20px;
+    border-bottom: 1px solid var(--dim-text);
+}
+
+.bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    width: 40px;
+}
+
+.bar {
+    width: 100%;
+    background: var(--neon-main);
+    opacity: 0.7;
+    transition: height 1s ease;
+    min-height: 2px;
+}
+
+.bar:hover {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--neon-main);
+}
+
+.bar-label {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--dim-text);
+}
+
+/* --- NOTEPAD --- */
+#notepadArea {
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+    font-family: var(--font-stack);
+    padding: 15px;
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    flex: 1;
+    /* Take remaining space in side panel */
+}
+
+#notepadArea:focus {
+    border-color: var(--neon-main);
+    box-shadow: 0 0 10px var(--neon-main);
+}
+
+/* --- Fullscreen Security Overlay --- */
+#security-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    color: var(--neon-red);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.alert-big {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px var(--neon-red);
+}
